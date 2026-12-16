@@ -1,0 +1,6 @@
+src/claude_pet/__pycache__/
+*.pyc
+dist/
+build/
+.pixi/
+pixi.lock

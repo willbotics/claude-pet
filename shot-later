@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+"""Timed full-screen screenshot (X11). Usage: shot-later [seconds]  (default 5)
+Start it, then open the menu you want to capture before the countdown ends."""
+import sys, time, os, datetime
+import gi
+gi.require_version('Gdk', '3.0')
+from gi.repository import Gdk
+
+delay = int(sys.argv[1]) if len(sys.argv) > 1 else 5
+for s in range(delay, 0, -1):
+    print(f"{s}…", flush=True); time.sleep(1)
+root = Gdk.get_default_root_window()
+pb = Gdk.pixbuf_get_from_window(root, 0, 0, root.get_width(), root.get_height())
+out = os.path.expanduser(f"~/Pictures/Screenshots/shot-{datetime.datetime.now():%Y%m%d-%H%M%S}.png")
+pb.savev(out, "png", [], [])
+print("saved", out)

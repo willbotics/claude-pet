@@ -1,0 +1,13 @@
+{
+  "uuid": "claude-usage@local",
+  "name": "Claude Usage Pet",
+  "description": "A pixel pet in your top bar that fills with your Claude session usage and is fed by how much you use Claude. Unofficial; reads the Claude Code login from ~/.claude/.credentials.json.",
+  "shell-version": [
+    "45",
+    "46",
+    "47",
+    "48"
+  ],
+  "url": "",
+  "version-name": "0.4.0"
+}
