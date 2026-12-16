@@ -1,10 +1,12 @@
-# Claude Usage: top-bar indicator for GNOME
+# 🐾 claude-pet
 
 ![Claude usage pet in action](demo.gif)
 
-Shows your Claude plan usage in the Ubuntu/GNOME top bar, next to wifi and sound.
-Click it to see session and weekly limits, reset times, and this week's usage by product.
+*A small pixel creature lives in your GNOME top bar. It eats your Claude tokens.
+It is mostly fine about this arrangement.*
 
+It also quietly shows your Claude plan usage: session and weekly limits, reset times and
+this week's usage by product, right next to wifi and sound.
 
 ## Requirements
 - Ubuntu / GNOME Shell 45–48
@@ -44,66 +46,88 @@ Uses the same tool you installed with, fetches the latest version from GitHub an
 reinstalls the extension. Your pet, its level and history are kept.
 `claude-pet status` shows which versions you have.
 
-## How it works
-Every 5 minutes it asks Anthropic's usage service (the same numbers as
-claude.ai/settings/usage) using your existing Claude Code login. It never refreshes or
-changes the login. If the login expires, the sticker greys out; run `claude` once to fix it.
+## The tale of Bones
 
-**First launch:** the top bar shows an egg. Open the menu, pick one of 6 creatures
-(skull, slime, moth, mushroom, bot, ghost), name it and press `> hatch`.
+### I. The egg
+One morning there is an egg in your top bar, next to the clock. Nobody ordered it.
+Click it and six things are wriggling inside: **Bones** the skull, **Glorp** the slime,
+**Lumen** the moth, **Spore** the mushroom, **Unit-7** the bot and **Boo** the ghost.
+You pick one, give it a name, press `> hatch`, and that's that. You have a pet now.
 
-**Top bar:** your creature, filling with colour from the bottom up as your 5-hour
-session is used. Amber at 75%+, red and pulsing at 90%+.
+### II. What it eats
+Bones does not eat crickets. Bones eats **tokens**: every question you ask Claude, every
+file Claude Code reads for you, every time your usage ticks up. Each crumb lands in its
+little pixel belly, and you can watch it fill from the bottom up with your 5-hour session.
+When the session is nearly gone Bones turns amber (75%) and then red and pulsing (90%),
+which is Bones's way of saying *please, I am so full, go for a walk.*
 
-**Click menu:** a terminal readout of every limit, each drawn as a row of 10 mini
-creatures that fill up (10% each), reset times, this week's usage by product, and
-`> refresh now` / `> change creature` / `> open usage page`. On the right, your creature slowly blurs in
-and out of view, with small buttons under it:
-- `pet`: it hops and wiggles. `play`: it runs around the strip, jumps and spins.
-  It stays sharp for a few seconds so you can see it react.
-- `feed`: a box appears: type a question and press Enter. Your creature asks Claude
-  (through your own `claude` command, so it uses your plan like any question would)
-  and the answer shows up in the menu. While Claude works on it, your creature chomps
-  away with token crumbs falling (`nom nom nom`). Each question is a snack.
-  It runs with no tools and nothing saved: it can only answer, not run anything.
+### III. The terminal under the floorboards
+Click Bones and a green terminal drops down. On the left is the boring truth: every
+limit drawn as a row of ten tiny Boneses filling up, when each one resets, and what you
+spent the week on. On the right, in the dark, Bones itself drifts slowly in and out of
+focus, breathing.
 
-**How it lives:** it eats your Claude usage (any rise in your session or weekly %).
-- A busy day: it breathes faster and brighter.
-- **Hunger, work hours only** (Mon–Fri 9:00–17:00): the longer you go without Claude, the
-  more it greys out and droops: `peckish` after 45 min, `hungry` after 1.5 h, `struggling`
-  (tipped over, barely breathing) after 2.5 h. The top-bar creature greys out too, while its
-  fill still shows your session. Using Claude, or one `feed` question, brings it straight back.
-- **Off duty:** evenings and weekends it sleeps (`zzz`). No hunger builds up then.
-- **Drowsy after days away:** 2+ days without Claude (a weekend, a day off) and it's nodding
-  off with floating Z's. Press `wake` or use Claude. It never dies and never loses XP.
-- **Workday streak:** each workday you use Claude adds one. Weekends, your days off and
-  Dec 24 to Jan 1 never break it.
-- **Daily quests:** three small goals a day, listed under the usage (`[x] feed it a question`).
-  +10 XP each, +15 more for all three.
-- **Friday postcard:** from 15:00 on your last workday of the week until Monday, a small
-  card at the top of the menu: workdays fed, streak, level change, quests done and one line
-  in your creature's voice. `copy postcard` puts it on the clipboard to paste in your team
-  chat. It never includes your usage %, plan or questions.
-- **Holiday hat:** Dec 16 to Dec 26 every creature wears a Santa hat.
-  `> take hat off` / `> put hat on` in the menu if you'd rather not; it remembers for the year.
-- It earns XP, shown as `lv 3 ▰▰▰▱▱▱▱▱` under it:
-  - Claude usage: +3 per weekly % point, plus +10 for the first meal of the day, plus a
-    streak bonus (+2 per streak day, up to +20).
-  - Each `feed` question: +5. `wake`: +5. Quests: +10 each.
-  - `pet` (+1) and `play` (+2), up to 30 XP a day, so you can't click your way up.
-- Levels take 50 XP more each time (50, 150, 300, 500, …). On a level up it flashes, spins, swells
-  and throws sparks: `LEVEL UP · lv 5`. If it levels up while the menu is closed,
-  you see the show the next time you open it.
-- It gets visibly bigger at every level, from tiny at lv 1 to about 3x as wide at lv 8.
-  From lv 5 it glows, and at lv 8 it gets a gold crown with a sparkle circling it.
+Under it are three buttons. `pet` and it wiggles. `play` and it zooms around, jumps and
+does a little spin. `feed` and a prompt appears: type a question and Bones carries it off
+to Claude, chomping loudly (`nom nom nom`, token crumbs everywhere) until the answer
+comes back. Bones only answers. It can't touch your files or run anything, and it doesn't
+keep a copy of what you asked.
 
-It's saved in `~/.local/share/claude-usage-pet.json`, so restarts and logouts don't touch it.
-`> change creature` lets you raise a different creature. Each one has its own level: a new one
-starts at lv 1, and the one you leave waits at its level until you switch back.
-Delete that file only if you really want to start over from an egg.
-Different hours? Add `"work": {"start": 8.5, "end": 17, "days": [1, 2, 3, 4, 5]}` to that file
-(days: 1 = Monday … 7 = Sunday).
-It only animates while the menu is open, so it costs nothing the rest of the time.
+### IV. Office hours
+Bones keeps office hours, Monday to Friday, 9 to 5. During those hours it gets hungry.
+Go 45 minutes without Claude and it's **peckish**, glancing at you between breaths.
+An hour and a half and it's **hungry**: going grey, drooping, a bead of sweat.
+Two and a half hours and it's **struggling**, tipped over and barely breathing, a
+small grey tragedy in the corner of your screen. One question, one bit of Claude Code,
+and it springs straight back to colour.
+
+At five o'clock it clocks off. Evenings and weekends it simply sleeps, floating little
+`z z Z`s. Your time off is your time off. It will not guilt you about it.
+
+### V. Mondays
+Leave it alone for a couple of days (a weekend, a holiday, a very long meeting) and
+Bones gets **drowsy**: slumped, faint, Z's drifting off its head. It never dies and it
+never forgets you. Press `wake` (or just use Claude) and it blinks, yawns
+`*yawn* hi!`, and gets on with its day.
+
+### VI. Growing up
+Everything Bones eats becomes XP: `lv 3 ▰▰▰▱▱▱▱▱`. Each level it grows visibly bigger,
+going from a tiny hatchling at lv 1 to three times the size by lv 8. Level up and it
+flashes, spins, swells up and throws sparks. At lv 5 it starts to glow. At lv 8 it
+gets a little gold crown, and a single sparkle circles it forever.
+
+Petting and playing help too, but only a bit each day. Bones grows on tokens, not clicks.
+
+### VII. Little rituals
+- **Daily quests.** Every morning three small wishes appear under the usage:
+  `[ ] feed it 3 questions`, `[ ] pet it 3 times`, `[ ] use claude before 10:00`.
+  Everyone on the same day gets the same three, so you can compare notes.
+- **The streak.** Each workday you use Claude, the streak grows. Weekends, days off and
+  the Christmas break never break it.
+- **The Friday postcard.** On Friday afternoon Bones writes you a postcard: how many days
+  it was fed, the streak, the levels gained, the quests done, and a few words of its own
+  (*"rattled through a whole week of tokens. bones feel strong."*). Press `copy postcard`
+  and paste it into your team chat so the creatures can see each other. It never mentions
+  your usage %, your plan or anything you asked.
+- **The hat.** From December 16 to 26 every creature wears a Santa hat. If yours would
+  rather not, `> take hat off`.
+
+### VIII. Other creatures
+If you'd like to raise Glorp instead, `> change creature`. Bones won't mind: it waits
+exactly where you left it, same name, same level, until you come back. Each creature
+grows up on its own; your feeding history is shared.
+
+## The fine print
+| | |
+|---|---|
+| Where the numbers come from | Every 5 minutes it asks Anthropic's usage service (the same numbers as claude.ai/settings/usage) using your existing Claude Code login. It only reads the login; it never refreshes or changes it. If it expires the creature greys out: run `claude` once. |
+| XP | +3 per weekly % point used, +10 for the first meal of the day, +2 per streak day (up to +20), +5 per `feed` question, +5 for `wake`, +10 per quest (+15 for all three). `pet` +1 and `play` +2, up to 30 a day. |
+| Levels | 50, 150, 300, 500, … XP (each level needs 50 more than the last). Glow from lv 5, crown at lv 8. |
+| Hunger | Work hours only: peckish 45 min, hungry 1.5 h, struggling 2.5 h without Claude. Drowsy after 2+ calendar days. |
+| Your hours | Default Mon–Fri 9:00–17:00. Change them by adding `"work": {"start": 8.5, "end": 17, "days": [1, 2, 3, 4, 5]}` to the save file (1 = Monday … 7 = Sunday). |
+| Save file | `~/.local/share/claude-usage-pet.json`. Restarts and logouts don't touch it. Delete it only to start over from an egg. |
+| `feed` | Runs your own `claude -p` with no tools, no MCP servers and nothing saved, so it uses your plan like any other question. |
+| Cost | It only animates while the menu is open, so the rest of the time it costs nothing. |
 
 ## Uninstall
 ```
