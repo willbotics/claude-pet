@@ -3,6 +3,8 @@
 ![Claude usage pet in action](demo.gif)
 
 ## Install
+Clone this repo and ask claude to install it.
+OR
 Needs GNOME Shell 45–48 and Claude Code installed and logged in (`claude`).
 
 ```
